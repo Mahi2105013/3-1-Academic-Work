@@ -42,12 +42,8 @@ The game offers three distinct modes, each catering to different types of player
 
 
 ## The heuristics that were used
-1. Orb Count Difference:
-This is the most fundamental and often the primary heuristic in many games. It's a direct measure of who is "winning" in terms of pieces on the board. In Chain Reaction, accumulating more orbs (pieces) than your opponent is generally a good thing, as it indicates control and potential for future explosions.
-2. Critical mass potential:
-This heuristic focuses on offensive potential. In Chain Reaction, the game is won by eliminating the opponent's orbs through chain reactions. Cells that are close to their "critical mass" (the number of orbs needed to explode) are highly valuable because they can trigger these chain reactions, potentially capturing many opponent cells.
-3. Board control (number of cells controlled) = number of player cells minus number of opponent cells
-4. Threat detection (potential to explode next turn):
-This heuristic focuses on defensive considerations and anticipating opponent moves. If an opponent has a cell that is one orb away from exploding, it represents an immediate threat. Ignoring such threats can lead to massive chain reactions from the opponent, potentially losing the game.
-5. Corner control:
-Corners are strategically very important in Chain Reaction. They have the lowest critical mass (usually 2 orbs), meaning they explode very easily. Controlling corners allows a player to initiate chain reactions with minimal investment. Losing corners means the opponent can easily trigger explosions from those points.
+1. **Orb Count Difference:** This is the most fundamental and often the primary heuristic in many games. It's a direct measure of who is "winning" in terms of pieces on the board. In Chain Reaction, accumulating more orbs (pieces) than your opponent is generally a good thing, as it indicates control and potential for future explosions.
+2. **Critical mass potential:** This heuristic focuses on offensive potential. In Chain Reaction, the game is won by eliminating the opponent's orbs through chain reactions. Cells that are close to their "critical mass" (the number of orbs needed to explode) are highly valuable because they can trigger these chain reactions, potentially capturing many opponent cells.
+3. **Board control (number of cells controlled)** = number of player cells minus number of opponent cells
+4. **Threat detection (potential to explode next turn):** This heuristic focuses on defensive considerations and anticipating opponent moves. If an opponent has a cell that is one orb away from exploding, it represents an immediate threat. Ignoring such threats can lead to massive chain reactions from the opponent, potentially losing the game.
+5. **Corner control:** Corners are strategically very important in Chain Reaction. They have the lowest critical mass (usually 2 orbs), meaning they explode very easily. Controlling corners allows a player to initiate chain reactions with minimal investment. Losing corners means the opponent can easily trigger explosions from those points.

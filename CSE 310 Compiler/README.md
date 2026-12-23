@@ -10,26 +10,18 @@ optimized version of that assembly code.
 
 - Java (JDK 11 or newer)
 - ANTLR 4.13.2: `antlr-4.13.2-complete.jar` in `/usr/local/lib/`
-  (otherwise, change that path in `java/run-script.sh`)
+  (or set the `ANTLR_JAR` environment variable to its location)
 
 ## How to run
 
-From the `java/` folder:
-
 ```bash
-./run-script.sh
+./run-script.sh                       # compiles input/test1_i.c
+./run-script.sh input/test3_i.c       # compiles another file
 ```
 
-This builds the symbol table and the peephole optimizer, generates the lexer
-and parser from the grammars, compiles everything, and compiles
-`input/test1_i.c`. To compile another file, change `input/test1_i.c` in this
-line of `run-script.sh`:
-
-```bash
-java -cp .:/usr/local/lib/antlr-4.13.2-complete.jar Main input/test1_i.c
-```
-
-The results are written into `java/output/`:
+The script generates the lexer and parser from the grammars, compiles
+everything into `build/`, compiles the given file, and optimizes the assembly.
+The results are written into `output/`:
 
 | File                 | Contents                                       |
 |----------------------|------------------------------------------------|
@@ -39,18 +31,20 @@ The results are written into `java/output/`:
 | `code.asm`           | the 8086 assembly code                         |
 | `optimized_code.asm` | the same code after peephole optimization      |
 
-## Test files
+## Project layout
 
-- `java/input/`: programs for code generation. `emu8086_output.txt` lists
-  what each one should print when its `code.asm` is run in emu8086.
-- `java/sample_io/`: programs for parsing and error checking. For each
+- `src/`: the lexer and parser grammars (ANTLR), `Main.java`, the symbol table
+  and the peephole optimizer.
+- `input/`: programs for code generation. `emu8086_output.txt` lists what each
+  one should print when its `code.asm` is run in emu8086.
+- `sample_io/`: programs for parsing and error checking. For each
   `inputN.txt`, `logN.txt` is the expected `parserLog.txt` and `errorN.txt`
-  the expected `errorLog.txt`. To try one, replace the input file in the
-  `Main` line of `run-script.sh` with, for example, `sample_io/input2.txt`.
+  the expected `errorLog.txt`. To try one, run for example
+  `./run-script.sh sample_io/input2.txt`.
 
 ## Cleaning up
 
-To delete the generated files and the `output/` folder:
+To delete `build/` and `output/`:
 
 ```bash
 ./clean-script.sh
